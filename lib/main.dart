@@ -244,8 +244,7 @@ class _HomeShellState extends State<HomeShell> {
                       child: const Icon(Icons.apartment, color: AppTheme.gold),
                     ),
                     title: Text(p.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    subtitle: Text('${p.clientName} • ${p.location}
-الفقرات: ${p.items.length} • الإجمالي: ${f.format(p.grandTotal)} $curr'),
+                    subtitle: Text('${p.clientName} • ${p.location}\nالفقرات: ${p.items.length} • الإجمالي: ${f.format(p.grandTotal)} $curr'),
                     isThreeLine: true,
                     trailing: IconButton(
                       icon: const Icon(Icons.delete_outline, color: Colors.red),

@@ -92,7 +92,6 @@ class _CalcMeta {
   _CalcMeta({required this.title, required this.subtitle, required this.icon, required this.color, required this.builder});
 }
 
-// Helper dialog to add calculated result to a project BOQ
 Future<void> showAddToProjectDialog({
   required BuildContext context,
   required List<ProjectModel> projects,
@@ -178,7 +177,6 @@ Future<void> showAddToProjectDialog({
   );
 }
 
-// 1. Concrete Calculator
 class ConcreteCalcScreen extends StatefulWidget {
   final List<ProjectModel> projects;
   final Function(String, BoqItem) onAddToProject;
@@ -210,9 +208,9 @@ class _ConcreteCalcScreenState extends State<ConcreteCalcScreen> {
     final sumParts = parts[0] + parts[1] + parts[2];
 
     final wet = l * w * h * count * (1 + waste);
-    final dry = wet * 1.54; // Dry volume factor for concrete
+    final dry = wet * 1.54;
     final cementVol = (parts[0] / sumParts) * dry;
-    final bags = cementVol / 0.035; // 1 bag 50kg ~= 0.035 m3
+    final bags = cementVol / 0.035;
     final sand = (parts[1] / sumParts) * dry;
     final gravel = (parts[2] / sumParts) * dry;
 
@@ -323,7 +321,6 @@ class _ConcreteCalcScreenState extends State<ConcreteCalcScreen> {
   }
 }
 
-// 2. Steel Calculator
 class SteelCalcScreen extends StatefulWidget {
   final List<ProjectModel> projects;
   final Function(String, BoqItem) onAddToProject;
@@ -431,7 +428,6 @@ class _SteelCalcScreenState extends State<SteelCalcScreen> {
   }
 }
 
-// 3. Masonry Calculator
 class MasonryCalcScreen extends StatefulWidget {
   final List<ProjectModel> projects;
   final Function(String, BoqItem) onAddToProject;
@@ -456,7 +452,7 @@ class _MasonryCalcScreenState extends State<MasonryCalcScreen> {
     final waste = (double.tryParse(_waste.text) ?? 5) / 100.0;
     final area = ((l * h) - deduct).clamp(0.0, double.infinity);
 
-    double perM2 = 105; // 24cm brick wall approx 105 bricks/m2
+    double perM2 = 105;
     double mortarPerM2 = 0.06;
     if (_type.contains('12 سم')) {
       perM2 = 52;
@@ -468,7 +464,7 @@ class _MasonryCalcScreenState extends State<MasonryCalcScreen> {
 
     final units = area * perM2 * (1 + waste);
     final mortarDry = area * mortarPerM2 * 1.33;
-    final bags = (mortarDry / 5.0) / 0.035; // 1:4 mortar
+    final bags = (mortarDry / 5.0) / 0.035;
     final sand = mortarDry * (4.0 / 5.0);
 
     setState(() {
@@ -569,7 +565,6 @@ class _MasonryCalcScreenState extends State<MasonryCalcScreen> {
   }
 }
 
-// 4. Finishing Calculator
 class FinishingCalcScreen extends StatefulWidget {
   final List<ProjectModel> projects;
   final Function(String, BoqItem) onAddToProject;
@@ -582,7 +577,7 @@ class FinishingCalcScreen extends StatefulWidget {
 class _FinishingCalcScreenState extends State<FinishingCalcScreen> {
   String _mode = 'اللبخ (سمنت ورمل)';
   final _area = TextEditingController(text: '100');
-  final _param = TextEditingController(text: '2'); // thickness cm, box m2, or coats
+  final _param = TextEditingController(text: '2');
   final _waste = TextEditingController(text: '10');
   String? resultText;
   double? calcQty;
@@ -596,25 +591,21 @@ class _FinishingCalcScreenState extends State<FinishingCalcScreen> {
 
     if (_mode == 'اللبخ (سمنت ورمل)') {
       final volDry = area * (p / 100.0) * 1.33 * (1 + waste);
-      final bags = (volDry / 4.0) / 0.035; // 1:3 plaster
+      final bags = (volDry / 4.0) / 0.035;
       final sand = volDry * (3.0 / 4.0);
-      resultText = 'السمنت: ${bags.ceil()} كيس
-الرمل: ${f.format(sand)} م³';
+      resultText = 'السمنت: ${bags.ceil()} كيس\nالرمل: ${f.format(sand)} م³';
       calcQty = area;
       calcUnit = 'م2';
     } else if (_mode == 'الكاشي والسيراميك') {
       final totalArea = area * (1 + waste);
       final boxes = (totalArea / (p > 0 ? p : 1.44)).ceil();
-      resultText = 'المساحة مع الهالك: ${f.format(totalArea)} م²
-عدد الكراتين: $boxes كرتون';
+      resultText = 'المساحة مع الهالك: ${f.format(totalArea)} م²\nعدد الكراتين: $boxes كرتون';
       calcQty = totalArea;
       calcUnit = 'م2';
     } else {
-      // Painting: 1 liter covers ~10 m2 per coat
       final liters = (area * p / 10.0) * (1 + waste);
       final buckets = (liters / 18.0).ceil();
-      resultText = 'كمية الصبغ: ${f.format(liters)} لتر
-عدد الدبات (18 لتر): $buckets دبة';
+      resultText = 'كمية الصبغ: ${f.format(liters)} لتر\nعدد الدبات (18 لتر): $buckets دبة';
       calcQty = area;
       calcUnit = 'م2';
     }
@@ -710,7 +701,6 @@ class _FinishingCalcScreenState extends State<FinishingCalcScreen> {
   }
 }
 
-// 5. Excavation Calculator
 class ExcavationCalcScreen extends StatefulWidget {
   final List<ProjectModel> projects;
   final Function(String, BoqItem) onAddToProject;
@@ -737,7 +727,7 @@ class _ExcavationCalcScreenState extends State<ExcavationCalcScreen> {
     setState(() {
       bankVol = bank;
       looseVol = loose;
-      trucks = loose / 16.0; // Standard 16 m3 dump truck
+      trucks = loose / 16.0;
     });
   }
 

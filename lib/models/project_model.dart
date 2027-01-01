@@ -76,8 +76,8 @@ class ProjectModel {
   final String clientName;
   final String location;
   final double area;
-  final String currency; // 'IQD' or 'USD'
-  final double exchangeRate; // IQD per 1 USD
+  final String currency;
+  final double exchangeRate;
   final double contingencyPercent;
   final String createdAt;
   final List<BoqItem> items;

@@ -180,7 +180,6 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
         body: TabBarView(
           controller: _tabCtrl,
           children: [
-            // Tab 1: BOQ
             Column(
               children: [
                 Container(
@@ -230,8 +229,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                             return Card(
                               child: ListTile(
                                 title: Text(item.title, style: const TextStyle(fontWeight: FontWeight.bold)),
-                                subtitle: Text('${item.category} • ${f.format(item.quantity)} ${item.unit} × ${f.format(item.unitPrice)} $curr
-${item.details}'),
+                                subtitle: Text('${item.category} • ${f.format(item.quantity)} ${item.unit} × ${f.format(item.unitPrice)} $curr\n${item.details}'),
                                 isThreeLine: item.details.isNotEmpty,
                                 trailing: Row(
                                   mainAxisSize: MainAxisSize.min,
@@ -253,7 +251,6 @@ ${item.details}'),
                 ),
               ],
             ),
-            // Tab 2: Site Diary
             Column(
               children: [
                 if (widget.project.totalDiaryExpenses > 0)
