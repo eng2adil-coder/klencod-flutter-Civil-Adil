@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'models/project_model.dart';
 import 'screens/calculators_screen.dart';
 import 'screens/project_detail_screen.dart';
